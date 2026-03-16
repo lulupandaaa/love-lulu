@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Pacarku ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+flex-direction:column;
+color:white;
+overflow:hidden;
+}
+
+h1{
+margin-bottom:20px;
+z-index:2;
+}
+
+/* slideshow */
+.slideshow{
+width:300px;
+height:400px;
+position:relative;
+overflow:hidden;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.5);
+z-index:2;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+opacity:0;
+transition:opacity 1s;
+}
+
+.slide img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.active{
+opacity:1;
+}
+
+/* background stars */
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:0;
+overflow:hidden;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+/* shooting star */
+.shooting{
+position:absolute;
+width:3px;
+height:80px;
+background:linear-gradient(white, transparent);
+transform: rotate(45deg);
+animation:shoot 1s linear forwards;
+}
+
+@keyframes shoot{
+0%{
+opacity:1;
+transform: translateX(0) translateY(0) rotate(45deg);
+}
+100%{
+opacity:0;
+transform: translateX(500px) translateY(500px) rotate(45deg);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<audio autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<h1>Untuk Pacarku ❤️</h1>
+
+<div class="slideshow">
+<div class="slide active"><img src="foto1.jpg"></div>
+<div class="slide"><img src="foto2.jpg"></div>
+<div class="slide"><img src="foto3.jpg"></div>
+</div>
+
+<script>
+/* slideshow */
+let slideIndex = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(){
+slides.forEach(slide=> slide.classList.remove("active"));
+slideIndex++;
+if(slideIndex >= slides.length) slideIndex = 0;
+slides[slideIndex].classList.add("active");
+}
+setInterval(showSlide,3000);
+
+/* background stars */
+const starsContainer = document.querySelector(".stars");
+for(let i=0;i<150;i++){
+  let star = document.createElement("div");
+  star.classList.add("star");
+  star.style.top = Math.random()*100 + "vh";
+  star.style.left = Math.random()*100 + "vw";
+  star.style.animationDuration = (Math.random()*2+1)+"s";
+  starsContainer.appendChild(star);
+}
+
+/* shooting stars */
+function createShootingStar(){
+  const star = document.createElement("div");
+  star.classList.add("shooting");
+  star.style.top = Math.random()*50 + "vh";
+  star.style.left = Math.random()*50 + "vw";
+  document.body.appendChild(star);
+  setTimeout(()=> star.remove(),1000);
+}
+
+// Bintang jatuh muncul setiap 2–4 detik
+setInterval(createShootingStar, Math.random()*2000 + 2000);
+</script>
+
+</body>
+</html>
