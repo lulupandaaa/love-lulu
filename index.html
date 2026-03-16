@@ -30,7 +30,7 @@ height:400px;
 position:relative;
 overflow:hidden;
 border-radius:20px;
-box-shadow:0 10px 25px rgba(0,0,0,0.5);
+box-shadow:0 8px 20px rgba(0,0,0,0.4);
 z-index:2;
 }
 
@@ -46,6 +46,7 @@ transition:opacity 1s;
 width:100%;
 height:100%;
 object-fit:cover;
+border-radius:20px;
 }
 
 .active{
@@ -102,14 +103,18 @@ transform: translateX(500px) translateY(500px) rotate(45deg);
 
 <body>
 
+<!-- Background stars -->
 <div class="stars"></div>
 
+<!-- Musik -->
 <audio controls autoplay loop>
-  <source src="https://username.github.io/love-website/music.mp3" type="audio/mpeg">
+<source src="music.mp3" type="audio/mpeg">
+Browser kamu tidak mendukung audio
 </audio>
 
 <h1>Untuk Pacarku ❤️</h1>
 
+<!-- Slideshow -->
 <div class="slideshow">
 <div class="slide active"><img src="foto1.jpg"></div>
 <div class="slide"><img src="foto2.jpg"></div>
@@ -117,7 +122,7 @@ transform: translateX(500px) translateY(500px) rotate(45deg);
 </div>
 
 <script>
-/* slideshow */
+/* Slide Foto */
 let slideIndex = 0;
 const slides = document.querySelectorAll(".slide");
 
@@ -129,9 +134,9 @@ slides[slideIndex].classList.add("active");
 }
 setInterval(showSlide,3000);
 
-/* background stars */
+/* Background Stars */
 const starsContainer = document.querySelector(".stars");
-for(let i=0;i<150;i++){
+for(let i=0;i<100;i++){  // 100 bintang untuk ringan
   let star = document.createElement("div");
   star.classList.add("star");
   star.style.top = Math.random()*100 + "vh";
@@ -140,7 +145,7 @@ for(let i=0;i<150;i++){
   starsContainer.appendChild(star);
 }
 
-/* shooting stars */
+/* Shooting Stars */
 function createShootingStar(){
   const star = document.createElement("div");
   star.classList.add("shooting");
@@ -150,8 +155,9 @@ function createShootingStar(){
   setTimeout(()=> star.remove(),1000);
 }
 
-// Bintang jatuh muncul setiap 2–4 detik
-setInterval(createShootingStar, Math.random()*2000 + 2000);
+// Bintang jatuh setiap 3–5 detik
+setInterval(createShootingStar, Math.random()*2000 + 3000);
+
 </script>
 
 </body>
